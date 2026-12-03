@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
+**/dist/
+.vercel/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Local SQLite database & uploaded media
+backend/data/*.db
+backend/data/*.db-wal
+backend/data/*.db-shm
+backend/uploads/
+
+# Large video (>100 MB GitHub limit) - excluded for now per user request
+frontend/public/images/فیلم مراسم ها.mp4
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+

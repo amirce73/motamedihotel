@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+/* Self-Hosted Variable Vazirmatn (Persian + Latin Fallback) */
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/fonts/vazirmatn-arabic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF,
+    U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC,
+    U+102E0-102FB, U+10E60-10E7E, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24,
+    U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49,
+    U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D,
+    U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77,
+    U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9,
+    U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/fonts/vazirmatn-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF, U+FFFD;
+}
+
+/* Self-Hosted Plus Jakarta Sans (English UI & Body) */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("/fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");
+}
+
+/* Self-Hosted Cormorant Garamond (English Editorial Headings) */
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url("/fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url("/fonts/cormorant-garamond-latin-700-normal.woff2") format("woff2");
+}
+
+@layer base {
+  :root {
+    --bg-primary: #f6f0e4;
+    --bg-secondary: #ede4d3;
+    --bg-card: #fcf9f2;
+    --bg-elevated: rgba(252, 249, 242, 0.9);
+    --text-primary: #1c1611;
+    --text-secondary: #584b3e;
+    --text-muted: #7d6e5d;
+    --accent-gold: #a87624;
+    --accent-gold-soft: rgba(168, 118, 36, 0.14);
+    --accent-turquoise: #0d6e6e;
+    --accent-turquoise-soft: rgba(13, 110, 110, 0.12);
+    --accent-crimson: #8a2f29;
+    --border-subtle: rgba(140, 111, 72, 0.22);
+    --border-strong: rgba(168, 118, 36, 0.45);
+    --shadow-editorial: 0 24px 60px -18px rgba(42, 30, 16, 0.14);
+    --glow-ambient: radial-gradient(circle at 50% 0%, rgba(217, 164, 65, 0.16), transparent 65%);
+  }
+
+  [data-theme="night"] {
+    --bg-primary: #090e17;
+    --bg-secondary: #101826;
+    --bg-card: #131d2d;
+    --bg-elevated: rgba(16, 24, 38, 0.9);
+    --text-primary: #f4ede0;
+    --text-secondary: #c7bba7;
+    --text-muted: #8f8577;
+    --accent-gold: #e0ac4b;
+    --accent-gold-soft: rgba(224, 172, 75, 0.16);
+    --accent-turquoise: #2eb8b8;
+    --accent-turquoise-soft: rgba(46, 184, 184, 0.14);
+    --accent-crimson: #cf5b52;
+    --border-subtle: rgba(224, 172, 75, 0.16);
+    --border-strong: rgba(224, 172, 75, 0.42);
+    --shadow-editorial: 0 28px 70px -16px rgba(0, 0, 0, 0.65);
+    --glow-ambient: radial-gradient(circle at 50% 0%, rgba(224, 172, 75, 0.14), transparent 68%);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: clip;
+    transition: background-color 0.5s ease, color 0.4s ease;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.5s ease, color 0.4s ease;
+  }
+
+  /* Ensure form elements inherit language typography properly */
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+}
+
+/* Language-driven typography */
+html[lang="fa"],
+html[lang="fa"] body {
+  font-family: "Vazirmatn", Tahoma, system-ui, -apple-system, sans-serif;
+}
+
+/* Prevent broken Arabic/Persian cursive joining from letter-spacing utilities */
+html[lang="fa"] * {
+  letter-spacing: 0 !important;
+}
+
+html[lang="en"],
+html[lang="en"] body {
+  font-family: "Plus Jakarta Sans", "Vazirmatn", system-ui, -apple-system, sans-serif;
+}
+
+.font-fa-body {
+  font-family: "Vazirmatn", system-ui, -apple-system, sans-serif;
+}
+
+.font-fa-display {
+  font-family: "Vazirmatn", system-ui, -apple-system, sans-serif;
+  font-weight: 800;
+}
+
+.font-en-body {
+  font-family: "Plus Jakarta Sans", "Vazirmatn", system-ui, -apple-system, sans-serif;
+}
+
+.font-en-display {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Persian Architectural Girih Subtle Tile Backdrop */
+.girih-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23b8862d' stroke-opacity='0.09' stroke-width='1'%3E%3Cpath d='M40 0L80 40L40 80L0 40Z'/%3E%3Cpath d='M40 12L68 40L40 68L12 40Z'/%3E%3Ccircle cx='40' cy='40' r='10'/%3E%3Cpath d='M0 0L20 20M80 0L60 20M0 80L20 60M80 80L60 60'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+[data-theme="night"] .girih-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23e0ac4b' stroke-opacity='0.07' stroke-width='1'%3E%3Cpath d='M40 0L80 40L40 80L0 40Z'/%3E%3Cpath d='M40 12L68 40L40 68L12 40Z'/%3E%3Ccircle cx='40' cy='40' r='10'/%3E%3Cpath d='M0 0L20 20M80 0L60 20M0 80L20 60M80 80L60 60'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Optimize long grids of image cards during mobile scroll */
+.cafe-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 380px;
+}
+
+/* Hide horizontal scrollbar on sticky mobile chip bars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent-gold);
+  border-radius: 9999px;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes lanternPulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-lantern {
+  animation: lanternPulse 4.5s ease-in-out infinite;
+}
