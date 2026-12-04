@@ -18,7 +18,7 @@ import {
 import { useApp } from '../context/AppContext';
 import { UI_COPY, pickText } from '../data/content';
 import type { PageRoute } from '../types';
-import { ShamsaSeal } from './PersianArt';
+import { BrandLogo } from './PersianArt';
 
 const NAV_ICONS: Record<string, React.ReactNode> = {
   welcome: <Home className="w-4 h-4" />,
@@ -111,8 +111,8 @@ export const Navbar: React.FC = () => {
             onClick={() => handleNavClick('home', 'welcome')}
             className="flex items-center gap-2.5 min-w-0 flex-1 lg:flex-initial lg:shrink-0 text-start group cursor-pointer"
           >
-            <div className="text-[var(--accent-gold)] transition-transform duration-500 group-hover:rotate-45 shrink-0">
-              <ShamsaSeal className="w-9 h-9 sm:w-10 sm:h-10" />
+            <div className="transition-transform duration-300 group-hover:scale-105 shrink-0">
+              <BrandLogo className="w-[70px] sm:w-[82px] aspect-[16/9]" />
             </div>
             <div className="min-w-0 leading-tight">
               <div
@@ -268,7 +268,7 @@ export const Navbar: React.FC = () => {
               style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-secondary)' }}
             >
               <div className="flex items-center gap-2.5 min-w-0">
-                <ShamsaSeal className="w-8 h-8 text-[var(--accent-gold)] shrink-0" />
+                <BrandLogo className="w-[68px] aspect-[16/9]" />
                 <div className="min-w-0">
                   <div className="text-sm font-bold truncate" style={{ color: 'var(--text-primary)' }}>
                     {pickText(UI_COPY.brand.short, lang)}

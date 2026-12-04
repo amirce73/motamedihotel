@@ -3,7 +3,7 @@ import { ArrowDownLeft, ArrowDownRight, BookOpen, MapPin, Moon, Sparkles, Sun } 
 import { useApp } from '../context/AppContext';
 import { UI_COPY, pickText } from '../data/content';
 import { Modal } from './Modal';
-import { ShamsaSeal } from './PersianArt';
+import { BrandLogo } from './PersianArt';
 
 export const HeroSection: React.FC = () => {
   const { lang, theme, isRtl, setTheme } = useApp();
@@ -78,7 +78,7 @@ export const HeroSection: React.FC = () => {
                         : 'Motamedi House — Inner Courtyard, 9-Orosi Hall & 8 Rooms'}
                     </div>
                   </div>
-                  <ShamsaSeal className="w-9 h-9 text-amber-300 shrink-0 hidden sm:block animate-float-slow" />
+                  <BrandLogo className="w-24 sm:w-28 aspect-[16/9] hidden sm:block shadow-lg" />
                 </div>
               </div>
             </div>

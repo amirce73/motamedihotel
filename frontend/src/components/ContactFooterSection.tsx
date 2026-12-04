@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { LOCATION_CONFIG, UI_COPY, buildMapLinks, pickText } from '../data/content';
-import { GirihDivider, ShamsaSeal } from './PersianArt';
+import { BrandLogo, GirihDivider, ShamsaSeal } from './PersianArt';
 
 export const SiteFooter: React.FC = () => {
   const { lang, navigateTo, siteSettings } = useApp();
@@ -27,7 +27,7 @@ export const SiteFooter: React.FC = () => {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-start">
         <div className="flex items-center gap-3">
-          <ShamsaSeal className="w-8 h-8 text-[var(--accent-gold)] shrink-0" />
+          <BrandLogo className="w-[82px] aspect-[16/9]" />
           <div>
             <div className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
               {pickText(UI_COPY.brand.short, lang)}

@@ -19,6 +19,32 @@ export const GirihDivider: React.FC<{ className?: string }> = ({ className = '' 
   </div>
 );
 
+export const BrandLogo: React.FC<{ className?: string }> = ({
+  className = 'w-20 aspect-[16/9]',
+}) => {
+  const { lang } = useApp();
+  const src = lang === 'fa' ? '/logo/persian-logo.jpg' : '/logo/english-logo.jpg';
+  const alt =
+    lang === 'fa'
+      ? 'لوگوی خانه تاریخی معتمدی (ملاباشی)'
+      : 'Motamedi Historic House Logo';
+
+  return (
+    <div
+      className={`relative overflow-hidden rounded-[50%] shrink-0 ring-1 ring-[var(--accent-gold)]/55 shadow-sm select-none ${className}`}
+      style={{ backgroundColor: lang === 'fa' ? '#253194' : '#0f1278' }}
+    >
+      <img
+        src={src}
+        alt={alt}
+        decoding="async"
+        className="w-full h-full object-cover scale-[1.04]"
+        style={{ clipPath: 'ellipse(49% 48.5% at 50% 50%)' }}
+      />
+    </div>
+  );
+};
+
 export const ShamsaSeal: React.FC<{ className?: string }> = ({ className = 'w-10 h-10' }) => (
   <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
     <circle cx="32" cy="32" r="29" stroke="currentColor" strokeWidth="1.3" strokeDasharray="3 3" opacity="0.7" />

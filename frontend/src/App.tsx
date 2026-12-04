@@ -9,7 +9,7 @@ import { EventsVideoSection } from './components/EventsHighlightVideo';
 import { SuitesSection } from './components/SuitesSection';
 import { HistorySection } from './components/HistorySection';
 import { ContactFooterSection, SiteFooter } from './components/ContactFooterSection';
-import { ShamsaSeal } from './components/PersianArt';
+import { BrandLogo } from './components/PersianArt';
 import { CafePage } from './pages/CafePage';
 import { EventsPage } from './pages/EventsPage';
 import { FormalitePage } from './pages/FormalitePage';
@@ -29,7 +29,7 @@ const SiteClosedView = () => {
         }}
       >
         <div className="flex justify-center">
-          <ShamsaSeal className="w-16 h-16 text-[var(--accent-gold)]" />
+          <BrandLogo className="w-36 sm:w-44 aspect-[16/9] shadow-lg" />
         </div>
 
         <div className="space-y-2">
