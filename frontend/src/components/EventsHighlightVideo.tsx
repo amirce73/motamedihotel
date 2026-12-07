@@ -1,12 +1,38 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { ArrowUpLeft, ArrowUpRight, Film, Sparkles } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { GirihDivider } from './PersianArt';
 
-const VIDEO_SRC =
-  (import.meta.env.VITE_EVENTS_VIDEO_URL as string | undefined) ||
-  `/images/${encodeURIComponent('فیلم مراسم ها.mp4')}`;
-const VIDEO_POSTER = `/images/HotelImages/${encodeURIComponent('تالار شاهنشین.jpg')}`;
+interface HighlightMovieItem {
+  id: string;
+  src: string;
+  poster: string;
+  badge: { fa: string; en: string };
+  ariaLabel: { fa: string; en: string };
+}
+
+const HIGHLIGHT_MOVIES: HighlightMovieItem[] = [
+  {
+    id: 'movie-1',
+    src: '/movie/video-output-027440B9-7BE7-44EF-A76C-A838F55FE4BB-1.mov',
+    poster: `/images/HotelImages/${encodeURIComponent('تالار شاهنشین.jpg')}`,
+    badge: { fa: 'فیلم مراسمات ۱', en: 'Highlight Reel I' },
+    ariaLabel: {
+      fa: 'ویدیوی اول از مراسم‌ها و جشن‌های خانه تاریخی معتمدی',
+      en: 'First highlight reel of celebrations at Motamedi Historic House',
+    },
+  },
+  {
+    id: 'movie-2',
+    src: '/movie/video-output-6FF73FB0-D16E-4BE9-A029-A2338B95CCA8-1.mov',
+    poster: `/images/HotelImages/${encodeURIComponent('حیاط اندرونی.jpg')}`,
+    badge: { fa: 'فیلم مراسمات ۲', en: 'Highlight Reel II' },
+    ariaLabel: {
+      fa: 'ویدیوی دوم از مراسم‌ها و جشن‌های خانه تاریخی معتمدی',
+      en: 'Second highlight reel of celebrations at Motamedi Historic House',
+    },
+  },
+];
 
 interface EventsHighlightVideoProps {
   compact?: boolean;
@@ -14,8 +40,17 @@ interface EventsHighlightVideoProps {
 
 export const EventsHighlightVideo: React.FC<EventsHighlightVideoProps> = ({ compact = false }) => {
   const { lang, isRtl, navigateTo } = useApp();
-  const [videoMissing, setVideoMissing] = useState(false);
+  const [missingMap, setMissingMap] = useState<Record<string, boolean>>({});
+  const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
   const ArrowIcon = isRtl ? ArrowUpLeft : ArrowUpRight;
+
+  const handlePlay = (activeId: string) => {
+    for (const [id, el] of Object.entries(videoRefs.current)) {
+      if (id !== activeId && el && !el.paused) {
+        el.pause();
+      }
+    }
+  };
 
   return (
     <div
@@ -27,51 +62,57 @@ export const EventsHighlightVideo: React.FC<EventsHighlightVideoProps> = ({ comp
       }}
     >
       <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-        {/* Video Player */}
-        <div className="lg:col-span-7">
-          <div
-            className="relative rounded-2xl overflow-hidden border bg-black aspect-video shadow-lg"
-            style={{ borderColor: 'var(--border-subtle)' }}
-          >
-            {videoMissing ? (
-              <div className="relative w-full h-full">
-                <img
-                  src={VIDEO_POSTER}
-                  alt={
-                    lang === 'fa'
-                      ? 'تالار شاه‌نشین خانه تاریخی معتمدی'
-                      : 'Shahneshin Hall at Motamedi Historic House'
-                  }
-                  className="w-full h-full object-cover opacity-75"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent flex flex-col items-center justify-center p-4 text-center text-white">
-                  <div className="w-12 h-12 rounded-full bg-white/15 backdrop-blur-md border border-white/30 flex items-center justify-center mb-3">
-                    <Film className="w-5 h-5" />
-                  </div>
-                  <p className="text-sm sm:text-base font-bold">
-                    {lang === 'fa'
-                      ? 'فیلم خلاصه مراسمات به‌زودی بارگذاری می‌شود'
-                      : 'Ceremonies Highlight Video Coming Soon'}
-                  </p>
+        {/* Two Vertical Event Highlight Videos Side by Side */}
+        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {HIGHLIGHT_MOVIES.map((movie) => {
+            const isMissing = Boolean(missingMap[movie.id]);
+            return (
+              <div
+                key={movie.id}
+                className="relative rounded-2xl overflow-hidden border bg-black aspect-[9/15] shadow-lg"
+                style={{ borderColor: 'var(--border-subtle)' }}
+              >
+                <div className="pointer-events-none absolute top-3 start-3 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold backdrop-blur-md bg-black/55 text-white border border-white/20">
+                  <Film className="w-3 h-3 text-amber-300" />
+                  <span>{movie.badge[lang]}</span>
                 </div>
+
+                {isMissing ? (
+                  <div className="relative w-full h-full">
+                    <img
+                      src={movie.poster}
+                      alt={movie.ariaLabel[lang]}
+                      className="w-full h-full object-cover opacity-75"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent flex flex-col items-center justify-center p-4 text-center text-white">
+                      <p className="text-xs sm:text-sm font-bold">
+                        {lang === 'fa'
+                          ? 'ویدیو در حال آماده‌سازی است'
+                          : 'Video Loading'}
+                      </p>
+                    </div>
+                  </div>
+                ) : (
+                  <video
+                    ref={(el) => {
+                      videoRefs.current[movie.id] = el;
+                    }}
+                    src={movie.src}
+                    poster={movie.poster}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    onPlay={() => handlePlay(movie.id)}
+                    onError={() =>
+                      setMissingMap((prev) => ({ ...prev, [movie.id]: true }))
+                    }
+                    className="w-full h-full object-cover"
+                    aria-label={movie.ariaLabel[lang]}
+                  />
+                )}
               </div>
-            ) : (
-              <video
-                src={VIDEO_SRC}
-                poster={VIDEO_POSTER}
-                controls
-                playsInline
-                preload="metadata"
-                onError={() => setVideoMissing(true)}
-                className="w-full h-full object-contain"
-                aria-label={
-                  lang === 'fa'
-                    ? 'فیلم خلاصه مراسم‌های عروسی، عقد، تولد و جشن‌ها در خانه معتمدی'
-                    : 'Highlight reel of weddings, birthdays, and celebrations at Motamedi House'
-                }
-              />
-            )}
-          </div>
+            );
+          })}
         </div>
 
         {/* Editorial Description */}
@@ -86,7 +127,7 @@ export const EventsHighlightVideo: React.FC<EventsHighlightVideoProps> = ({ comp
           >
             <Film className="w-3.5 h-3.5 shrink-0" />
             <span>
-              {lang === 'fa' ? 'فیلم خلاصه مراسمات و جشن‌ها' : 'Ceremonies & Celebrations Film'}
+              {lang === 'fa' ? 'فیلم‌های مراسمات و جشن‌ها' : 'Ceremonies & Celebrations Reels'}
             </span>
           </div>
 
@@ -154,7 +195,7 @@ export const EventsVideoSection: React.FC = () => {
               lang === 'fa' ? 'font-fa-display' : 'font-en-display'
             }`}
           >
-            {lang === 'fa' ? 'ویدیوی مراسم‌های خانه تاریخی معتمدی' : 'Events Highlight Reel at Motamedi House'}
+            {lang === 'fa' ? 'ویدیوهای مراسم‌های خانه تاریخی معتمدی' : 'Events Highlight Reels at Motamedi House'}
           </h2>
         </div>
 
@@ -165,4 +206,3 @@ export const EventsVideoSection: React.FC = () => {
     </section>
   );
 };
-
