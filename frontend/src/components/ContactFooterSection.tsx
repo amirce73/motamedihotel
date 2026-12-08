@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   Clock,
-  Compass,
   Copy,
   ExternalLink,
   Instagram,
@@ -231,70 +230,81 @@ export const ContactFooterSection: React.FC = () => {
                 </div>
               </div>
 
-              {/* Navigation App Deep-Link Buttons (Neshan, Balad, Google Maps, geo:) */}
+              {/* Navigation App Deep-Link Buttons (Neshan, Balad, Google Maps) */}
               <div className="space-y-3 pt-2">
                 <div className="flex items-center gap-2 text-xs font-bold" style={{ color: 'var(--accent-turquoise)' }}>
                   <Navigation className="w-4 h-4 shrink-0" />
                   <span>{pickText(UI_COPY.contact.mapAppsTitle, lang)}</span>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                <div className="grid grid-cols-3 gap-2 sm:gap-3">
                   <a
                     href={mapLinks.neshan}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[48px] px-3 py-2.5 rounded-2xl border flex items-center justify-center gap-2 text-xs font-bold transition-transform hover:-translate-y-0.5"
+                    aria-label={lang === 'fa' ? 'مسیریابی با نشان' : 'Navigate with Neshan'}
+                    className="min-h-[44px] sm:min-h-[48px] px-1.5 sm:px-3 py-2 rounded-2xl border flex items-center justify-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-bold transition-transform hover:-translate-y-0.5"
                     style={{
                       backgroundColor: 'var(--accent-turquoise)',
                       borderColor: 'var(--accent-turquoise)',
                       color: '#ffffff',
                     }}
                   >
-                    <span>{lang === 'fa' ? 'مسیریابی با نشان' : 'Open Neshan'}</span>
-                    <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                    <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-white/95 p-0.5 flex items-center justify-center shrink-0 shadow-xs">
+                      <img
+                        src="/icon/Neshan-Logo.svg"
+                        alt={lang === 'fa' ? 'نشان' : 'Neshan'}
+                        className="w-full h-full object-contain"
+                      />
+                    </span>
+                    <span className="whitespace-nowrap">{lang === 'fa' ? 'نشان' : 'Neshan'}</span>
+                    <ExternalLink className="hidden sm:inline-block w-3.5 h-3.5 shrink-0 opacity-85" />
                   </a>
 
                   <a
                     href={mapLinks.balad}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[48px] px-3 py-2.5 rounded-2xl border flex items-center justify-center gap-2 text-xs font-bold transition-transform hover:-translate-y-0.5"
+                    aria-label={lang === 'fa' ? 'مسیریابی با بلد' : 'Navigate with Balad'}
+                    className="min-h-[44px] sm:min-h-[48px] px-1.5 sm:px-3 py-2 rounded-2xl border flex items-center justify-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-bold transition-transform hover:-translate-y-0.5"
                     style={{
                       backgroundColor: 'var(--accent-gold)',
                       borderColor: 'var(--accent-gold)',
                       color: '#ffffff',
                     }}
                   >
-                    <span>{lang === 'fa' ? 'مسیریابی با بلد' : 'Open Balad'}</span>
-                    <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                    <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-white/95 p-0.5 flex items-center justify-center shrink-0 shadow-xs overflow-hidden">
+                      <img
+                        src="/icon/Balad-Logo.svg"
+                        alt={lang === 'fa' ? 'بلد' : 'Balad'}
+                        className="w-full h-full object-contain"
+                      />
+                    </span>
+                    <span className="whitespace-nowrap">{lang === 'fa' ? 'بلد' : 'Balad'}</span>
+                    <ExternalLink className="hidden sm:inline-block w-3.5 h-3.5 shrink-0 opacity-85" />
                   </a>
 
                   <a
                     href={mapLinks.googleDirections}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[48px] px-3 py-2.5 rounded-2xl border flex items-center justify-center gap-2 text-xs font-bold transition-colors hover:bg-[var(--accent-gold-soft)]"
+                    aria-label={lang === 'fa' ? 'مسیریابی با گوگل مپس' : 'Navigate with Google Maps'}
+                    className="min-h-[44px] sm:min-h-[48px] px-1.5 sm:px-3 py-2 rounded-2xl border flex items-center justify-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-bold transition-colors hover:bg-[var(--accent-gold-soft)]"
                     style={{
                       backgroundColor: 'var(--bg-secondary)',
                       borderColor: 'var(--border-strong)',
                       color: 'var(--text-primary)',
                     }}
                   >
-                    <span>{lang === 'fa' ? 'گوگل مپس' : 'Google Maps'}</span>
-                    <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                  </a>
-
-                  <a
-                    href={mapLinks.geo}
-                    className="min-h-[48px] px-3 py-2.5 rounded-2xl border flex items-center justify-center gap-2 text-xs font-bold transition-colors hover:bg-[var(--accent-turquoise-soft)]"
-                    style={{
-                      backgroundColor: 'var(--bg-secondary)',
-                      borderColor: 'var(--border-subtle)',
-                      color: 'var(--text-primary)',
-                    }}
-                  >
-                    <Compass className="w-3.5 h-3.5 shrink-0 text-[var(--accent-turquoise)]" />
-                    <span>{lang === 'fa' ? 'اپلیکیشن نقشه گوشی' : 'Device Map App'}</span>
+                    <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-white/95 p-0.5 flex items-center justify-center shrink-0 shadow-xs">
+                      <img
+                        src="/icon/logo-google-maps.svg"
+                        alt={lang === 'fa' ? 'گوگل مپس' : 'Google Maps'}
+                        className="w-full h-full object-contain"
+                      />
+                    </span>
+                    <span className="whitespace-nowrap">{lang === 'fa' ? 'گوگل مپ' : 'Google'}</span>
+                    <ExternalLink className="hidden sm:inline-block w-3.5 h-3.5 shrink-0 opacity-75" />
                   </a>
                 </div>
               </div>

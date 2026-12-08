@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowDownLeft, ArrowDownRight, BookOpen, MapPin, Moon, Sparkles, Sun } from 'lucide-react';
+import { ArrowDownLeft, ArrowDownRight, BookOpen, MapPin, Moon, Sun } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { UI_COPY, pickText } from '../data/content';
 import { Modal } from './Modal';

@@ -5,7 +5,7 @@
   "outputDirectory": "frontend/dist",
   "rewrites": [
     {
-      "source": "/((?!assets/|images/|fonts/|logo/|movie/|.*\\..*).*)",
+      "source": "/((?!assets/|images/|fonts/|logo/|movie/|icon/|.*\\..*).*)",
       "destination": "/index.html"
     }
   ]
