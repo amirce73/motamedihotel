@@ -1,6 +1,6 @@
 import React from 'react';
 import { useApp } from '../context/AppContext';
-import { ShamsaSeal } from './PersianArt';
+import { BrandLogo } from './PersianArt';
 
 const SPOTLIGHT_COPY = {
   title: {
@@ -67,7 +67,7 @@ export const HouseIntroHighlight: React.FC = () => {
                 {SPOTLIGHT_COPY.subtitle[lang]}
               </p>
             </div>
-            <ShamsaSeal className="w-9 h-9 sm:w-11 sm:h-11 text-[var(--accent-gold)] shrink-0 opacity-85" />
+            <BrandLogo className="w-20 sm:w-24 aspect-[16/9]" />
           </div>
 
           {/* Compact Multi-Column Prose on Desktop, Crisp & Bold on Mobile */}

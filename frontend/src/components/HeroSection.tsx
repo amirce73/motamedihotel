@@ -50,9 +50,8 @@ export const HeroSection: React.FC = () => {
 
                 {/* Night Mode Lantern Glow Overlay */}
                 <div
-                  className={`absolute inset-0 pointer-events-none transition-opacity duration-700 ${
-                    isNight ? 'opacity-100' : 'opacity-0'
-                  }`}
+                  className={`absolute inset-0 pointer-events-none transition-opacity duration-700 ${isNight ? 'opacity-100' : 'opacity-0'
+                    }`}
                 >
                   <div
                     className="absolute inset-0"
@@ -86,7 +85,7 @@ export const HeroSection: React.FC = () => {
 
           {/* EDITORIAL INTRO COPY — Order 2 on mobile (below photo), Order 1 on desktop */}
           <div className="w-full lg:col-span-6 lg:order-1 space-y-5 text-start">
-            <div
+            {/* <div
               className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-medium"
               style={{
                 borderColor: 'var(--border-strong)',
@@ -96,21 +95,19 @@ export const HeroSection: React.FC = () => {
             >
               <Sparkles className="w-3.5 h-3.5 shrink-0" />
               <span>{pickText(UI_COPY.hero.kicker, lang)}</span>
-            </div>
+            </div> */}
 
             <div
-              className={`text-base sm:text-xl font-semibold ${
-                lang === 'fa' ? 'font-fa-display text-lg sm:text-2xl' : 'font-en-display italic'
-              }`}
+              className={`text-base sm:text-xl font-semibold ${lang === 'fa' ? 'font-fa-display text-lg sm:text-2xl' : 'font-en-display italic'
+                }`}
               style={{ color: 'var(--accent-turquoise)' }}
             >
               {pickText(UI_COPY.hero.poem, lang)}
             </div>
 
             <h1
-              className={`text-2xl sm:text-4xl lg:text-5xl font-bold leading-snug ${
-                lang === 'fa' ? 'font-fa-display' : 'font-en-display leading-[1.1]'
-              }`}
+              className={`text-2xl sm:text-4xl lg:text-5xl font-bold leading-snug ${lang === 'fa' ? 'font-fa-display' : 'font-en-display leading-[1.1]'
+                }`}
               style={{ color: 'var(--text-primary)' }}
             >
               {isNight
@@ -227,9 +224,8 @@ export const HeroSection: React.FC = () => {
           </div>
           <h2
             id="hero-story-modal-title"
-            className={`text-xl sm:text-2xl font-bold ${
-              lang === 'fa' ? 'font-fa-display' : 'font-en-display text-3xl'
-            }`}
+            className={`text-xl sm:text-2xl font-bold ${lang === 'fa' ? 'font-fa-display' : 'font-en-display text-3xl'
+              }`}
             style={{ color: 'var(--text-primary)' }}
           >
             {pickText(UI_COPY.hero.fullStoryModalTitle, lang)}

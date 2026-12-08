@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { LOCATION_CONFIG, UI_COPY, buildMapLinks, pickText } from '../data/content';
-import { BrandLogo, GirihDivider, ShamsaSeal } from './PersianArt';
+import { BrandLogo, GirihDivider } from './PersianArt';
 
 export const SiteFooter: React.FC = () => {
   const { lang, navigateTo, siteSettings } = useApp();
@@ -318,7 +318,7 @@ export const ContactFooterSection: React.FC = () => {
                   >
                     {lang === 'fa' ? 'ارتباط مستقیم و رزرو' : 'Direct Contact & Concierge'}
                   </h3>
-                  <ShamsaSeal className="w-9 h-9 text-[var(--accent-gold)] shrink-0" />
+                  <BrandLogo className="w-20 sm:w-24 aspect-[16/9]" />
                 </div>
 
                 <div className="space-y-3">

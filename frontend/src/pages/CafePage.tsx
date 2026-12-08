@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, Coffee, Sparkles } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { CAFE_MENU_ITEMS, UI_COPY, formatToman, pickText } from '../data/content';
 import type { CafeItem } from '../types';
-import { GirihDivider, ShamsaSeal } from '../components/PersianArt';
+import { BrandLogo, GirihDivider } from '../components/PersianArt';
 
 export const CafePage: React.FC = () => {
   const { lang, isRtl, cafeOverrides, siteSettings, navigateTo } = useApp();
@@ -128,7 +128,7 @@ export const CafePage: React.FC = () => {
                     />
                   ) : (
                     <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center relative girih-pattern">
-                      <ShamsaSeal className="w-14 h-14 text-[var(--accent-gold)] opacity-55 mb-2" />
+                      <BrandLogo className="w-28 aspect-[16/9] mb-2 opacity-85" />
                       <div className="inline-flex items-center gap-1.5 text-xs font-semibold" style={{ color: 'var(--accent-gold)' }}>
                         <Coffee className="w-3.5 h-3.5" />
                         <span>{catMeta ? pickText(catMeta.label, lang) : ''}</span>

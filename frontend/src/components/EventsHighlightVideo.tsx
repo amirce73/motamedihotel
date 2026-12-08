@@ -132,9 +132,8 @@ export const EventsHighlightVideo: React.FC<EventsHighlightVideoProps> = ({ comp
           </div>
 
           <h2
-            className={`text-xl sm:text-2xl lg:text-3xl font-bold leading-snug ${
-              lang === 'fa' ? 'font-fa-display' : 'font-en-display'
-            }`}
+            className={`text-xl sm:text-2xl lg:text-3xl font-bold leading-snug ${lang === 'fa' ? 'font-fa-display' : 'font-en-display'
+              }`}
             style={{ color: 'var(--text-primary)' }}
           >
             {lang === 'fa'
@@ -191,9 +190,8 @@ export const EventsVideoSection: React.FC = () => {
             {lang === 'fa' ? 'گزارش تصویری جشن‌ها' : 'CELEBRATIONS REEL'}
           </div>
           <h2
-            className={`text-2xl sm:text-4xl font-bold ${
-              lang === 'fa' ? 'font-fa-display' : 'font-en-display'
-            }`}
+            className={`text-2xl sm:text-4xl font-bold ${lang === 'fa' ? 'font-fa-display' : 'font-en-display'
+              }`}
           >
             {lang === 'fa' ? 'ویدیوهای مراسم‌های خانه تاریخی معتمدی' : 'Events Highlight Reels at Motamedi House'}
           </h2>

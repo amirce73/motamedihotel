@@ -3,7 +3,7 @@ import { BookOpen, ScrollText, Star } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { FULL_HISTORICAL_MANUSCRIPT, HISTORY_CHAPTERS, UI_COPY, pickText } from '../data/content';
 import { Modal } from './Modal';
-import { GirihDivider, ShamsaSeal } from './PersianArt';
+import { BrandLogo, GirihDivider } from './PersianArt';
 
 export const HistorySection: React.FC = () => {
   const { lang } = useApp();
@@ -22,9 +22,8 @@ export const HistorySection: React.FC = () => {
             {pickText(UI_COPY.history.eyebrow, lang)}
           </div>
           <h2
-            className={`text-2xl sm:text-4xl lg:text-5xl font-bold ${
-              lang === 'fa' ? 'font-fa-display' : 'font-en-display'
-            }`}
+            className={`text-2xl sm:text-4xl lg:text-5xl font-bold ${lang === 'fa' ? 'font-fa-display' : 'font-en-display'
+              }`}
           >
             {pickText(UI_COPY.history.title, lang)}
           </h2>
@@ -60,9 +59,8 @@ export const HistorySection: React.FC = () => {
                     {pickText(chapter.years, lang)}
                   </div>
                   <h3
-                    className={`text-base sm:text-lg font-bold leading-snug ${
-                      lang === 'fa' ? 'font-fa-display' : 'font-en-display'
-                    }`}
+                    className={`text-base sm:text-lg font-bold leading-snug ${lang === 'fa' ? 'font-fa-display' : 'font-en-display'
+                      }`}
                   >
                     {pickText(chapter.title, lang)}
                   </h3>
@@ -104,16 +102,13 @@ export const HistorySection: React.FC = () => {
                   {pickText(activeChapter.eraLabel, lang)} • {pickText(activeChapter.years, lang)}
                 </div>
                 <h3
-                  className={`text-xl sm:text-3xl font-bold ${
-                    lang === 'fa' ? 'font-fa-display' : 'font-en-display'
-                  }`}
+                  className={`text-xl sm:text-3xl font-bold ${lang === 'fa' ? 'font-fa-display' : 'font-en-display'
+                    }`}
                 >
                   {pickText(activeChapter.title, lang)}
                 </h3>
               </div>
-              <div className="text-[var(--accent-gold)] opacity-80">
-                <ShamsaSeal className="w-12 h-12" />
-              </div>
+              {/* <BrandLogo className="w-24 sm:w-28 aspect-[16/9]" /> */}
             </div>
 
             <blockquote
@@ -174,16 +169,15 @@ export const HistorySection: React.FC = () => {
           className="px-6 py-5 pe-14 border-b flex items-center gap-3"
           style={{ backgroundColor: 'var(--bg-secondary)', borderColor: 'var(--border-subtle)' }}
         >
-          <ShamsaSeal className="w-9 h-9 text-[var(--accent-gold)] shrink-0" />
+          <BrandLogo className="w-20 sm:w-24 aspect-[16/9]" />
           <div>
             <div className="text-xs font-semibold" style={{ color: 'var(--accent-gold)' }}>
               {pickText(UI_COPY.history.eyebrow, lang)}
             </div>
             <h3
               id="full-manuscript-title"
-              className={`text-lg sm:text-2xl font-bold ${
-                lang === 'fa' ? 'font-fa-display' : 'font-en-display'
-              }`}
+              className={`text-lg sm:text-2xl font-bold ${lang === 'fa' ? 'font-fa-display' : 'font-en-display'
+                }`}
               style={{ color: 'var(--text-primary)' }}
             >
               {lang === 'fa'
